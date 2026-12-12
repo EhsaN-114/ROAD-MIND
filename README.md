@@ -2,6 +2,9 @@
 
 Traffic lights that think about people.
 
+**Try it live:** https://road-mind-techarenax.onrender.com/  
+(It's on Render's free plan, so the first visit can take up to a minute to wake up. Details in [Why it's slower online](#why-its-slower-online-than-on-a-laptop).)
+
 I'm Ehsanul Alam, a CSE student at International Islamic University Chittagong. This is my solo entry (team **0 Risk**) for the TechArenaX Vibe Coding Challenge Season 01. Roadmind started a few weeks earlier at the CoU AI Hackathon 2026, where my teammates and I built the first version as team IIUC_ZeroCode. Their names are at the bottom.
 
 ## Why I made this
@@ -172,6 +175,8 @@ Things that tripped me up on Windows:
 Tests: `python -m pytest`.
 
 ## Running it online
+
+The live version is at https://road-mind-techarenax.onrender.com/.
 
 There's a Dockerfile, so it runs on Render or any Docker host. The junction clip (`data/clips/demo.mp4`) is in the repo, so the online version starts on its own. On Render, set these environment variables:
 

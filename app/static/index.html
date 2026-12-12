@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%23F2C200%22/%3E%3Cpath d=%22M16 5v22%22 stroke=%22%23111%22 stroke-width=%223%22 stroke-dasharray=%224 3%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#111213">
+<title>Roadmind — officer dashboard</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 14.5a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.7 1.3A3.5 3.5 0 0 1 17 14.5z"/><path d="M8 17.5 7 20M12 17.5 11 20M16 17.5 15 20"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-siren" viewBox="0 0 24 24"><path d="M6 18v-6a6 6 0 0 1 12 0v6"/><path d="M4 18h16v2H4zM12 3V1.5M4.2 6.2 3 5M19.8 6.2 21 5"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4.5H15"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.5-6.5L15 17v4M9 12.5l2-5.5 4 3 3 1"/></symbol>
+</svg>
+<a class="skip" href="#adviceCard" data-i18n="skip">Skip to the advice</a>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <h1 class="plate"><span aria-hidden="true">ROADMIND</span><span class="sr-only">Roadmind officer dashboard</span></h1>
+      <span class="tagline" data-i18n="tagline">Traffic lights that think about people</span>
+    </div>
+    <label class="sr-only" for="junction" data-i18n="junction">Junction</label>
+    <select id="junction" class="select"></select>
+    <span class="status live"><span class="dot"></span>LIVE</span>
+    <span class="status conf-High" id="confChip" title=""><span class="dot"></span><span id="confText">Confidence: …</span></span>
+    <span class="spacer"></span>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="langEn" aria-pressed="false">EN</button>
+      <button id="langBn" aria-pressed="true" class="bn">বাং</button>
+    </div>
+    <nav class="tools" aria-label="Tools">
+      <button class="btn ghost" id="planBtn" aria-expanded="false"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="planBtn">Ask Roadmind</span></button>
+      <button class="btn ghost" id="rainBtn" aria-pressed="false"><svg class="ic"><use href="#i-rain"/></svg><span data-i18n="rainBtn">Heavy rain</span></button>
+      <button class="btn ghost" id="occBtn"><svg class="ic"><use href="#i-sliders"/></svg><span data-i18n="assumptions">Assumptions</span></button>
+      <button class="btn ghost" id="vidBtn"><svg class="ic"><use href="#i-upload"/></svg><span id="vidText" data-i18n="uploadVideo">Upload video</span></button>
+      <input type="file" id="vidFile" accept="video/*" hidden>
+      <button class="btn danger" id="emBtn" aria-haspopup="true" aria-expanded="false"><svg class="ic"><use href="#i-siren"/></svg><span data-i18n="emergency">Emergency</span></button>
+    </nav>
+    <div class="popover" id="emPop" role="menu" aria-label="Choose emergency road"></div>
+  </header>
+
+  <main class="main">
+    <div class="primary-col">
+    <section class="panel video-panel" aria-label="Live junction camera">
+      <div class="between">
+        <p class="h" data-i18n="cameraTitle">Live junction camera · AI detection</p>
+        <span class="muted small" id="modelNote"></span>
+      </div>
+      <div class="video-box">
+        <div class="video-wait" aria-hidden="true"><span class="spinner"></span><span data-i18n="connecting">Connecting to the camera…</span></div>
+        <img id="stream" alt="Live junction video with AI detection boxes and road zones">
+        <span class="vchip rec"><span class="dot"></span>REC</span>
+        <span class="vchip fps" id="fps">starting…</span>
+        <div class="overlay lowconf" id="lowConf" role="status">
+          <div class="big"><svg class="ic"><use href="#i-alert"/></svg><span data-i18n="lowConfTitle">Low confidence</span></div>
+          <div id="lowConfReasons" class="bn"></div>
+          <div class="small" data-i18n="lowConfHint">Roadmind will not guess — keep the fixed timer.</div>
+        </div>
+        <div class="emergency-bar" id="emBar" role="status">
+          <span class="row"><svg class="ic"><use href="#i-siren"/></svg><span id="emText"></span></span>
+          <span class="spacer"></span>
+          <button class="btn small" id="emCancel" data-i18n="cancel">Cancel</button>
+        </div>
+      </div>
+      <p class="note" data-i18n="privacy">Privacy: no number plates are read and no faces are identified. The traffic lights change only after the officer approves.</p>
+    </section>
+      <div class="bottom" style="--cols:1">
+      <section class="panel pnl" id="simPanel" hidden aria-label="Simulated comparison">
+        <div class="between"><p class="h" data-i18n="simTitle">Roadmind vs fixed timer</p><span class="tag sim" data-i18n="simulated">Simulated</span></div>
+        <div class="cmp" id="cmp"><span class="muted small" data-i18n="simWait">Waiting for advice…</span></div>
+        <div class="delta" id="simDelta"></div>
+        <svg class="chart" id="previewChart" viewBox="0 0 300 110" preserveAspectRatio="none" role="img" aria-label="Predicted people waiting over the next 2 minutes"></svg>
+        <div class="note" data-i18n="previewNote">Next 2 minutes if you accept (people waiting) · grey = fixed timer, colour = Roadmind</div>
+      </section>
+      <section class="panel pnl" aria-label="Decision log">
+        <div class="between"><p class="h" data-i18n="logTitle">Decision log</p><span class="tag" data-i18n="logNote">Every decision recorded</span></div>
+        <ul class="log" id="log"></ul>
+      </section>
+      <section class="panel pnl" id="fcPanel" hidden aria-label="Rhythm forecast">
+        <div class="between"><p class="h" data-i18n="fcTitle">Rhythm forecast · next 30 min</p><span class="tag" id="fcNow"></span></div>
+        <svg class="chart" id="fcChart" viewBox="0 0 300 110" preserveAspectRatio="none" role="img" aria-label="Forecast of people waiting"></svg>
+        <div id="fcBanner"></div>
+        <div class="note" id="fcNote"></div>
+      </section>
+      </div>
+    </div>
+
+    <aside class="side">
+      <section class="panel advice" id="adviceCard" aria-live="polite" tabindex="-1">
+        <div class="between">
+          <p class="h" data-i18n="aiRec">AI recommendation</p>
+          <span class="row muted small"><span id="adviceTime"></span><span id="nextIn"></span>
+            <button class="iconbtn" id="refreshBtn" title="Recompute advice now" aria-label="Recompute advice now"><svg class="ic"><use href="#i-refresh"/></svg></button></span>
+        </div>
+        <div class="headline"><span class="bigsec" id="bigsec">—</span><span class="what" id="what">Waiting for the first advice…</span></div>
+        <div class="explain" id="explainBox">
+          <div id="explainText" class="bn">…</div>
+          <div class="src"><span id="explainSrc"></span>
+            <button class="iconbtn" id="speakBtn" aria-label="Read the advice aloud"><svg class="ic"><use href="#i-speaker"/></svg><span data-i18n="speak">Speak</span></button></div>
+        </div>
+        <details class="why"><summary data-i18n="why">Why? Show the numbers</summary><div id="whyBody"></div></details>
+        <div class="actions">
+          <button class="btn primary" id="acceptBtn" disabled><svg class="ic"><use href="#i-check"/></svg><span data-i18n="accept">Accept</span></button>
+          <button class="btn" id="overrideBtn" disabled data-i18n="override">Override</button>
+        </div>
+        <form class="override" id="overrideForm">
+          <label for="ovSeconds" data-i18n="ovSeconds">Change green time for this road by (seconds)</label>
+          <input id="ovSeconds" type="number" min="-60" max="60" step="1" value="0">
+          <label for="ovReason" data-i18n="ovReason">Reason</label>
+          <select id="ovReason"></select>
+          <button class="btn primary" type="submit" data-i18n="ovSave">Save override</button>
+        </form>
+        <div class="careful" id="careful" role="status" hidden></div>
+        <div class="decided" id="decided" role="status"></div>
+        <p class="note" data-i18n="officerDecides">The officer decides · the lights change only after Accept or Override</p>
+      </section>
+
+      <section class="panel signals" aria-label="Traffic lights">
+        <div class="between"><p class="h" data-i18n="lightsTitle">Traffic lights</p><span class="tag" id="sigSource"></span></div>
+        <div id="signals"></div>
+        <p class="note" data-i18n="lightsNote">Changes when the officer presses Accept or Override · yellow is a fixed 3 s</p>
+      </section>
+
+      <section class="panel roads" aria-label="Roads">
+        <div class="between"><p class="h" id="roadsTitle">People waiting per road</p><span class="tag" id="rankNote"></span></div>
+        <div id="roads"><p class="muted small" data-i18n="noZones">Finding the roads automatically…</p></div>
+        <div class="ped" id="ped" hidden></div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<dialog id="occDialog" aria-labelledby="occTitle">
+  <h3 id="occTitle" data-i18n="occTitle">People per vehicle (assumptions)</h3>
+  <p class="muted small" data-i18n="occHelp">Average people in each vehicle type. These are estimates, not exact counts — adjust them for this junction.</p>
+  <form id="occForm"><div class="occ-grid" id="occGrid"></div>
+    <div class="actions"><button class="btn primary" type="submit" data-i18n="save">Save</button><button class="btn" type="button" id="occClose" data-i18n="close">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="logDialog" aria-labelledby="logTitle2">
+  <h3 id="logTitle2" data-i18n="logDetail">Decision details</h3>
+  <div id="logBody"></div>
+  <div class="actions"><button class="btn" id="logClose" data-i18n="close">Close</button></div>
+</dialog>
+
+<section class="chat chatpanel" id="chatPanel" role="dialog" aria-label="Ask Roadmind" hidden>
+  <div class="between"><p class="h" data-i18n="chatTitle">Ask Roadmind</p>
+    <span class="row"><button class="iconbtn" id="chatClear" data-i18n="chatClear">New chat</button>
+    <button class="iconbtn" id="chatClose" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></span></div>
+  <div class="chatlog" id="chatLog" aria-live="polite"></div>
+  <form class="chatform" id="chatForm">
+    <input id="chatInput" autocomplete="off" maxlength="500" placeholder="Ask in Bangla or English…" aria-label="Your question">
+    <button class="btn primary small" type="submit" data-i18n="chatSend">Ask</button>
+  </form>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

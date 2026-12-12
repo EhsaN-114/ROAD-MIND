@@ -1,0 +1,7 @@
+line-length = 120
+target-version = "py311"
+
+[lint]
+select = ["E9", "F", "B", "SIM", "UP", "I"]
+# Body(...) in FastAPI route arguments is the framework's normal style
+ignore = ["B008", "B905"]

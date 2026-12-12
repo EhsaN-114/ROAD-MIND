@@ -2,7 +2,7 @@
 
 Traffic lights that think about people.
 
-We are team IIUC_ZeroCode from International Islamic University Chittagong, and we made Roadmind for the CoU AI Hackathon 2026.
+Submitted to the TechArenaX Vibe Coding Challenge Season 01 by team **0 Risk**: Ehsanul Alam (solo), International Islamic University Chittagong. Roadmind was first built at the CoU AI Hackathon 2026 by team IIUC_ZeroCode (see [Team](#team)).
 
 ## The idea
 
@@ -160,10 +160,13 @@ After that:
 | Bangla voice | edge-tts (Microsoft Bangla voice), with the browser's voice as backup |
 | Dashboard | plain HTML, CSS and JavaScript; Barlow Condensed, IBM Plex and Hind Siliguri fonts |
 | Chat memory | SQLite (saved per junction) |
+| Understanding Banglish and spelling mistakes | our own word list + Python `difflib` (closest-word matching) |
 | Hosting | Docker, Render |
-| Tests | pytest |
+| Tests and code style | pytest, ruff |
 
 We also used Claude to help write the code and documents. All licences are in [CREDITS.md](CREDITS.md).
+
+What we did **not** use: no number-plate reading, no face recognition, no paid AI service that is required (Gemini is optional), no cloud storage of video, and no graphics card (it all runs on a normal CPU).
 
 ## How to run it
 
@@ -217,6 +220,9 @@ On Render, add these environment variables:
 - **A lighter stream.** Online we send about 12 pictures a second, a bit smaller and a bit more compressed, so it also loads on slow internet.
 - **Finding the roads takes longer.** For a newly uploaded video, the video waits for the AI while the roads are being found, because the AI has to see the cars move. After that it plays at normal speed. Our own junction video already has its roads saved, so it starts smoothly.
 - **The first visit is slow.** A free Render app goes to sleep when nobody uses it. The first visit can take up to a minute while it wakes up and loads the AI model.
+- **Uploading a video is slower.** The video has to travel to the server first, and the small server then has to read it. Short clips under 25 MB work best.
+- **Chat replies with Gemini take a few seconds.** The question goes to Google's Gemini and back over the internet. Without a Gemini key the reply is instant, but in fixed sentences.
+- **Several people at once make it slower.** Everyone who opens the link shares the same small server.
 
 For full speed, run it on a laptop.
 
@@ -229,6 +235,10 @@ For full speed, run it on a laptop.
 - road names come from the junction file. Later we want to use a map service so Roadmind knows which road is which
 - we haven't tested it at a real junction yet, so we don't know how much waiting time it saves. The traffic light panel in the app stands in for a real signal controller
 - we haven't measured accuracy on a big dataset yet. `scripts/evaluate_counts.py` can compare the AI's count with a hand count
+- the demo uses a recorded stock clip (40 seconds, in a loop), not a live junction camera
+- Emergency is only a simulation: Roadmind doesn't detect ambulances yet
+- without a Gemini key, the chat understands questions with our own rules and answers in fixed sentences
+- Gemini and the Bangla voice need internet; everything else works offline
 
 ## Credits
 
@@ -236,6 +246,10 @@ All libraries, models and fonts with their licences are in [CREDITS.md](CREDITS.
 
 ## Team
 
+**0 Risk** (TechArenaX Vibe Coding Challenge Season 01)
+- Ehsanul Alam (solo)
+
+**IIUC_ZeroCode** (CoU AI Hackathon 2026), who built the first version of Roadmind together
 - Ehsanul Alam
 - K.A Shahriar Rubaiyat
 - MD. Ikram Hossain Sami
